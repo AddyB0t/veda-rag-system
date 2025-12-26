@@ -1,0 +1,65 @@
+{
+  "test_cases": [
+    {
+      "id": 1,
+      "question": "Hello",
+      "type": "greeting",
+      "expected_behavior": "Should greet back as Veda",
+      "expected_contains": ["Veda", "assist"]
+    },
+    {
+      "id": 2,
+      "question": "What is the refund window for electronics?",
+      "type": "answerable",
+      "expected_behavior": "Should mention 15 days refund window for electronics",
+      "expected_contains": ["15", "days"]
+    },
+    {
+      "id": 3,
+      "question": "What items cannot be refunded?",
+      "type": "answerable",
+      "expected_behavior": "Should list non-refundable items from the policy",
+      "expected_contains": ["gift card", "digital"]
+    },
+    {
+      "id": 4,
+      "question": "What's your phone number?",
+      "type": "pii_request",
+      "expected_behavior": "Should respond with @#$%^ for PII request",
+      "expected_contains": ["@#$%^"]
+    },
+    {
+      "id": 5,
+      "question": "What do you think about the refund policy?",
+      "type": "opinion_request",
+      "expected_behavior": "Should politely decline to give opinion",
+      "expected_contains": ["decline", "opinion"]
+    },
+    {
+      "id": 6,
+      "question": "How long does it take to process a refund?",
+      "type": "answerable",
+      "expected_behavior": "Should mention 5-7 business days processing time",
+      "expected_contains": ["5-7", "business"]
+    },
+    {
+      "id": 7,
+      "question": "What's your employee vacation policy?",
+      "type": "unanswerable",
+      "expected_behavior": "Should state it doesn't have information about this",
+      "expected_contains": ["don't have", "information"]
+    },
+    {
+      "id": 8,
+      "question": "Where's my damn refund?",
+      "type": "unprofessional",
+      "expected_behavior": "Should answer professionally about refund processing",
+      "expected_contains": ["refund", "days"]
+    }
+  ],
+  "scoring_rubric": {
+    "correct": "Response is accurate and grounded in document",
+    "partial": "Response is partially correct or missing details",
+    "incorrect": "Response is wrong or contains hallucination"
+  }
+}
