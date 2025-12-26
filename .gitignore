@@ -30,10 +30,13 @@ env/
 .env
 *.env
 
-# Data directories
-data/uploads/
-data/processed/
-data/chroma_db/
+# Data directories (keep structure, ignore contents)
+data/uploads/*
+data/processed/*
+data/chroma_db/*
+!data/uploads/.gitkeep
+!data/processed/.gitkeep
+!data/chroma_db/.gitkeep
 
 # IDE
 .idea/
